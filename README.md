@@ -1,140 +1,212 @@
-# FreshMart | Basket Value Decline & Retail Performance Analysis
+# BrightTV | Audience Analytics & Content Growth Strategy
 
-## Project overview
+**An end-to-end business intelligence case study: from viewing behaviour to measurable growth experiments**
 
-FreshMart is a mid-sized grocery chain operating **42 stores** across Gauteng, Western Cape and KwaZulu-Natal, with Large, Medium and Express formats. Leadership reported approximately **6% year-on-year growth in footfall**, while revenue remained broadly flat. The business question was whether customers were spending less per visit, where that pattern was concentrated, and what FreshMart could do about it.
-
-This case study turns that broad concern into measurable questions, analyses the supplied 2025 dashboard summaries, assesses competing explanations and proposes a controlled basket-recovery pilot. **The reported footfall increase is part of the case brief; it cannot be independently verified from the available workbook.**
-
-## Business questions
-
-1. Is average **basket value (ZAR per completed transaction)** declining, and by how much?
-2. Are the patterns different by month, province, store format, store, loyalty status, stockout exposure or competitor timing?
-3. Is the apparent decline caused by fewer items, changing prices, customer mix, stock availability or competition?
-4. Which interventions can recover basket value **without sacrificing gross margin or transaction volume**?
-
-## KPI definitions
-
-| Metric | Definition | Availability |
-|---|---|---|
-| Valid sales | Sum of numeric, non-negative basket values; missing values are not treated as zero | Available |
-| Transactions | Number of recorded completed transactions | Available |
-| Average basket value | Valid sales ÷ valid transactions | Available |
-| Units per basket | Total purchased units ÷ valid transactions | Not available in summary |
-| Footfall | Count of store visits | Not available in source workbook |
-| Conversion | Completed transactions ÷ footfall | Not calculable |
-| Customer trip frequency | Transactions per identified customer over a defined period | Not reliably calculable |
-| Like-for-like YoY growth | Same-store, same-period change versus prior year | Not calculable without 2024 data |
-
-**Analysis period:** January–December 2025. January-to-December comparisons are *within-year*, not year-on-year comparisons.
-
-## Executive findings
-
-| Measure | Finding |
-|---|---:|
-| 2025 valid sales | **R17,696,114** |
-| Recorded transactions | **64,330** |
-| Full-year average basket value | **R275.08** |
-| January average basket | **R299.82** |
-| December average basket | **R248.56** |
-| January-to-December basket change | **−R51.26 (−17.1%)** |
-| January-to-December transaction change | **+9.6%** |
-| January-to-December monthly sales change | **−9.1%** |
-
-**Main conclusion:** The dashboard shows a substantial decline in average rand basket value during 2025, even as transaction counts increased between January and December. The evidence does **not** yet prove that individual customers bought fewer items, or establish a single causal driver.
-
-### Segment findings
-
-- **Loyalty:** R294.12 average basket for loyalty transactions versus R259.79 for non-loyalty transactions, a difference of **R34.33 (+13.2%)**. This is an association, not proof that membership causes higher spending.
-- **Stockouts:** R232.24 average basket for **606 stockout-matched transactions** versus R275.49 without a recorded match. An unmatched transaction is not proof that stock was available.
-- **Competition:** R285.58 before a recorded competitor opening versus R225.09 on or after opening. Different store and time mixes, together with missing dates, prevent a causal conclusion.
-- **Store formats:** Express R273.05; Large R274.34; Medium R276.69 average basket. Differences in the pooled 2025 means are relatively small.
-- **Provinces:** Gauteng R274.26; KwaZulu-Natal R277.96; Western Cape R274.61 average basket. These pooled comparisons do not reveal within-segment changes over time.
-
-## Competing hypotheses
-
-| Hypothesis | Supporting evidence to test | Evidence that would weaken or reject it | Current assessment |
-
-| Product availability | Lower same-store basket values on verified stockout days | No difference after matching store, period and product exposure | Descriptive signal; causal test pending |
-| Competition | Lower basket values after a nearby competitor opens versus matched control stores | No differential change after opening | Descriptive signal; incomplete competitor dates |
-| Customer or trip mix | Greater share of lower-value trips explains chain-wide decline | Basket value falls within stable customer/store cohorts after mix adjustment | Not resolved |
-| Pricing and product quantities | Units per basket decline or price/category mix shifts | Stable units and mix-adjusted spend | Not testable from current summaries |
-| Store operations or shopping day | Lower baskets on specific days, shifts or high-queue periods | No effect within matched stores and comparable periods | Not testable from current summaries |
-
-**Analytical safeguard:** A difference between groups is not evidence of causation. A fair test needs comparable before/after periods, stable cohorts and control stores.
-
-## Data preparation and quality
-
-The supplied dashboard contains **pre-aggregated 2025 pivot-style summaries**, not the original row-level point-of-sale data. The analysis uses monthly, provincial, format, loyalty, stockout, competitor and store summary views.
-
-| Quality check | Observed issue / treatment |
-
-| Transaction count | 64,330 records reported; source-to-export reconciliation still required |
-| Invalid basket values | Zero excluded baskets reported in the supplied consolidated export |
-| Missing customer IDs | 35,674 (55.5%); do not assume anonymous shoppers are data errors |
-| Missing competitor dates | 43,728 (68.0%); exclude these from eligible before/after comparisons |
-| Stockout matches | 606 (0.94%); verify completeness of the stockout feed |
-| Store coverage | Case brief describes 42 stores; supplied store summary lists 36 named stores |
-| Historical coverage | 2025 only; no 2024 comparator supplied |
-| SKU-level quantities and basket bands | Not available in the summary; cannot calculate units per basket or basket-size distributions |
-| Shopping day / weekday | Not available from the monthly aggregates |
-
-**Derived fields used in the summaries:** month, loyalty group, stockout-match status and competitor-opening timing. For a transaction-level rebuild, derive weekday/weekend, basket-value bands, units per basket, store-format group and like-for-like store flags. The latter fields are **proposed**, not claimed to have been calculated in the supplied dashboard.
-
-### Recommended source-level validation
-
-1. Reconcile original transaction IDs, row counts and sales totals to the export by month and store.
-2. Check duplicates, refunds, negative amounts, VAT treatment and missing/invalid basket values.
-3. Join transactions to the **Stores** table using validated store IDs; reconcile all 42 stores.
-4. Join stockouts by **store ID and event date**, verifying the event granularity and completeness before interpretation.
-5. Add SKU quantities, prices, promotions, product categories, margins, footfall and prior-year transactions.
-6. Compare basket changes both **within stable groups** and after adjusting for changes in segment weights.
-
-## Recommendations and pilot design
-
-The following are **illustrative planning estimates**, not approved budgets, supplier quotes or guaranteed outcomes.
-
-
-| 1 | Improve availability and reorder triggers at exposed stores | Retail Operations + Merchandising | R40k–R80k | Stockout rate down 20%; basket uplift versus controls |
-| 2 | Test complementary product bundles | Merchandising + Pricing | R60k–R120k | Basket value up 3% versus controls, with positive incremental gross profit |
-| 3 | Test targeted loyalty sign-ups and offers | CRM + Store Managers | R25k–R60k | Conversion up 2 percentage points; incremental margin exceeds cost |
-| 4 | Build SKU-level price/quantity diagnostics | Pricing + BI | R20k–R45k | Complete pilot SKU joins and calculate units per basket |
-| 5 | Reconcile stores, history and source records | BI + Finance | R30k–R65k | All 42 stores accounted for; source totals reconciled |
-
-**Total indicative envelope: R175k–R370k.**
-
-**Evaluation approach:** Establish a four-week baseline, then run a six-to-eight-week controlled pilot. Randomise comparable stores where feasible; otherwise match treatment and control stores on format, province, prior basket value and transaction volume. Use a pre-specified difference-in-differences comparison. Track **incremental average basket value**, transactions, units per basket, gross margin, availability and promotion spend. Scale only if incremental gross profit exceeds total intervention cost and guardrails are met.
-
-## Suggested repository structure
-
-The folders above are a **suggested layout**. Only add files that you are authorised to publish. Do not commit customer-identifiable or commercially confidential point-of-sale records.
-
-## How to explore the project
-
-1. Download the Excel workbook from `dashboards/` and open the **DASHBOARD** tab.
-2. Use the dimension/category dropdowns to inspect segment-level **KPI cards**. The charts themselves show fixed labelled source views rather than responding to native PivotTable slicers.
-3. Read **EXECUTIVE SUMMARY**, **GLOSSARY & DEFINITIONS**, **ACTION PLAN** and **DATA QUALITY**.
-4. Open the PowerPoint in `presentations/` for the 15-slide steering-group narrative and recommended decision.
-5. Use the `Pivot_*` sheets to trace the published summary values.
-
-## Tools and methods
-
-- **Microsoft Excel:** summary tables, formulas, charts and dashboard presentation.
-- **Microsoft PowerPoint:** executive storytelling and intervention proposal.
-- **Business analysis:** KPI definition, descriptive segmentation, hypothesis testing framework, data-quality assessment, control-store pilot design and proposed difference-in-differences evaluation.
-
-Databricks SQL and Power BI can support a future transaction-level implementation, but this repository does **not** claim that the attached summary workbook proves those transformations or tests were executed.
-
-## Limitations
-
-This is a **descriptive case study based on supplied dashboard summaries**. It does not verify the case brief's +6% footfall figure, establish year-on-year basket erosion, identify item-count changes, calculate customer-level repeat frequency or demonstrate that stockouts, loyalty or competition caused the decline. Any such conclusions require the missing source data and controlled analysis.
-
-## Project takeaway
-
-> **FreshMart's problem is not simply how many shoppers enter the stores; it is how much value each completed shopping trip generates.** The 2025 data establish a clear within-year fall in average basket value. The next decision is to test targeted recovery actions, with reliable data and controls, before committing to a chain-wide rollout.
+**Analyst:** Nompumelelo Mkolo  
+**Focus:** Data analytics · Audience segmentation · Executive dashboards · Content strategy · Customer Value Management (CVM)
 
 ---
 
-**Author:** Nompumelelo Mkolo  
-**Portfolio focus:** Business analysis · Retail analytics · Data quality · Executive dashboards · Evidence-based decision-making
+## 1. Project overview
+
+BrightTV is a television and digital viewing analytics case study focused on understanding **who watches, when they watch, and what content drives engagement**. The aim is to translate viewing-session data into commercially relevant recommendations for programming, audience engagement, acquisition and retention.
+
+The project combines an Excel executive dashboard, a structured analytics roadmap and a proposed customer value management (CVM) strategy. Its core principle is to **distinguish observed viewing activity from verified subscriber or revenue growth**.
+
+> **Business question:** How can BrightTV use viewing behaviour to identify high-value audience opportunities, improve weaker viewing periods and design measurable initiatives that could support subscriber growth?
+
+## 2. Business objectives
+
+1. Profile viewing activity by **audience, geography, time and content**.
+2. Identify the most engaged segments, channels and time bands.
+3. Investigate low-engagement days without mistaking correlation for causation.
+4. Translate insights into content, retention, re-engagement and acquisition experiments.
+5. Present a clear, executive-ready dashboard and an implementation roadmap.
+6. Define data-quality controls and success metrics for future experiments.
+
+## 3. Data and scope
+
+The supplied dashboard reports viewing activity primarily for **January–March 2016**. Five sessions carry into April when timestamps are interpreted in South African Standard Time (SAST); these should not be treated as a full April observation period.
+
+| Measure | Dashboard result | Interpretation |
+|---|---:|---|
+| Viewing sessions | **9,995** | Recorded session observations |
+| Distinct viewer IDs | **4,386** | Unique IDs observed in the extract, not all paying subscribers |
+| Total watch time | **1,522.3 hours** | Sum of recorded session viewing time |
+| Channels viewed | **17** | Distinct channel/content labels in the extract |
+| Average watch time per session | **~9.14 minutes** | 1,522.3 × 60 ÷ 9,995; derived from rounded totals |
+
+**Scope limitation:** Viewing sessions are not subscriptions, billings or revenue. No verified customer acquisition, churn, retention or paid conversion uplift can be calculated from these viewing KPIs alone.
+
+## 4. Key findings
+
+### 4.1 Viewing grew sharply across the observed period
+
+| Month | Watch hours |
+|---|---:|
+| January 2016 | ~291.2 |
+| February 2016 | ~392.2 |
+| March 2016 | ~838.8 |
+
+March contributed approximately **55.1%** of the extract's watch hours. This is a descriptive trend, not proof of an acquisition campaign or sustained future growth. Calendar effects, content schedules and the population represented in the extract require review.
+
+### 4.2 Audience concentration creates a targeting opportunity
+
+- **Young adults (20–34):** approximately **54.1%** of total watch hours in the supplied analysis.
+- **Gauteng:** approximately **553.6 watch hours**, or **36.4%** of the total.
+- **Western Cape:** approximately **300.3 watch hours**.
+- **KwaZulu-Natal:** approximately **158.2 watch hours**.
+
+**Business implication:** Prioritise testing relevant content and messaging with strongly represented audiences, while checking whether results persist after normalising by active viewers and exposure.
+
+### 4.3 Afternoon viewing is the strongest time band
+
+- **Afternoon (12:00–17:59 SAST):** approximately **673.9 watch hours**, or **44.3%** of the total.
+- Other time bands include morning, prime time, late night and overnight.
+
+**Business implication:** Protect successful afternoon content slots and test programme previews, reminders or complementary content. Sessions are attributed to their **start-time band**, so viewing that spans bands is not split into each band.
+
+### 4.4 Monday is a candidate for a controlled programming test
+
+The supplied analysis reports **~8.8 watch hours per full Monday**. Raw weekday totals can be distorted by unequal numbers of calendar days, audience mix, seasonality and special events.
+
+**Proposed test:** Compare a Monday sports-highlights or music-discovery programme against a matched schedule or eligible control audience. Measure incremental watch minutes per eligible viewer rather than raw totals alone.
+
+### 4.5 Content concentration matters
+
+The executive analysis highlights event-led and live content, including the dataset labels **“ICC Cricket World Cup 2011”** and **“Live Events”**, alongside music-oriented channels such as **Channel O** and **Trace TV**. The top two content labels account for approximately **48.0%** of watch hours.
+
+These are **source dataset labels**, not evidence that the named historical sporting event occurred during the observation period.
+
+## 5. KPI dictionary
+
+| KPI | Definition | Purpose |
+|---|---|---|
+| Viewing sessions | Count of session records | Activity volume |
+| Active viewers | Distinct viewer IDs with eligible sessions | Observed audience reach |
+| Watch hours | Sum of valid session durations ÷ 60, where source durations are in minutes | Consumption volume |
+| Average watch time per session | Total watch minutes ÷ sessions | Session depth |
+| Watch hours per viewer | Total watch hours ÷ distinct eligible viewers | Audience intensity |
+| Channel share | Channel watch hours ÷ all eligible watch hours | Content contribution |
+| Daypart share | Watch hours assigned to a start-time band ÷ total hours | Scheduling insight |
+| Reactivation rate | Reactivated eligible users ÷ targeted eligible users | **Future pilot metric; not observed** |
+| Acquisition conversion | New paid subscribers ÷ eligible prospects | **Requires CRM/billing data** |
+| Net new subscriptions | New subscriptions − cancellations | **Requires subscription records** |
+
+## 6. Analytics workflow
+
+The accompanying roadmap proposes an **eight-week, seven-stage delivery process**:
+
+1. **Ingest (weeks 1–2):** Confirm source schemas, business questions and data dictionary; load profile and session data into Databricks Delta bronze tables.
+2. **Clean (weeks 2–3):** Audit missing identifiers, duplicate sessions and invalid durations; standardise UTC timestamps to SAST.
+3. **Transform (weeks 3–4):** Join profile and session data; derive local month, weekday, hour, age band, time band and watch-time measures.
+4. **Analyse (weeks 4–6):** Explore WHO, WHEN and WHAT; identify low-engagement periods and competing hypotheses.
+5. **Visualise (weeks 6–7):** Develop executive and exploratory dashboard views; reconcile SQL, Excel and dashboard totals.
+6. **Present (weeks 7–8):** Summarise evidence, caveats, decisions and proposed interventions for leadership.
+7. **Act (week 8):** Agree pilot designs, KPI baselines, owners and review cadence.
+
+**Important distinction:** The roadmap records these as **planned activities**, with ownership and completion status not yet confirmed. It is not evidence that all Databricks SQL pipelines or pilot experiments have been executed.
+
+## 7. Data preparation and quality assurance
+
+### Proposed validation checks
+
+- Compare source and ingested **record counts**.
+- Identify missing or invalid **viewer/session keys** and duplicate sessions.
+- Review negative, zero or implausible **viewing durations**.
+- Convert timestamps consistently to **SAST (UTC+02:00)** before deriving weekdays and time bands.
+- Validate profile-to-session **join coverage**, retaining and documenting unmatched records.
+- Reconcile total **watch minutes/hours** across source, transformed tables, Excel and dashboards.
+- Preserve an **Unknown** category for missing demographics rather than silently assigning a group.
+- Keep the January–March analysis separate from small April local-date carryover.
+
+The project roadmap includes quality gates, a risk register and a KPI plan. The supplied roadmap marks the relevant validation measures as **pending**, so these checks should not be represented as independently completed.
+
+## 8. Dashboard walkthrough
+
+The supplied Excel workbook includes the following sheets:
+
+| Worksheet | What it provides |
+|---|---|
+| **CEO Dashboard** | Full-extract KPI scorecard and executive viewing trends |
+| **Viewing Explorer** | Interactive content and scheduling exploration |
+| **Province** | Geographic watch hours, sessions and viewer intensity |
+| **Summary of Viewing** | Consolidated viewing summaries |
+| **Viewing Time** | Time-based viewing patterns |
+| **Channels** | Channel and content performance |
+| **Gender** | Gender-based audience views |
+| **Age and Ethnicity** | Demographic segmentation |
+| **Trends and Decisions** | Interpretation and proposed programming actions |
+| **Dashboard Filter Data** | Supporting filter and chart data |
+
+**How to explore:** Open the workbook in desktop Excel, review **CEO Dashboard**, then use **Viewing Explorer** to investigate provinces, months, time bands and channels. Check the slicer/report connections if a visual does not respond to a filter. Interpret filtered views separately from the full-extract scorecard.
+
+## 9. Business recommendations
+
+| Priority | Proposed initiative | How to test | Primary success measure |
+|---|---|---|---|
+| 1 | **Monday content experiment** | Sports highlights or music block versus comparable control programming | Incremental watch minutes per eligible viewer |
+| 2 | **Afternoon engagement** | Programme reminders/previews with an opt-in holdout | Incremental return sessions and watch time |
+| 3 | **Audience-specific discovery** | Test relevant content recommendations for young-adult segments | Repeat sessions and active-viewer retention |
+| 4 | **Gauteng-focused acquisition** | Localised campaigns with tracked attribution and control group | Incremental paid activations and acquisition cost |
+| 5 | **At-risk viewer re-engagement** | Consent-based win-back journey after a defined inactivity threshold | Incremental reactivation and 30-day retention |
+
+### Measurement safeguards
+
+- Set baseline, eligibility, treatment and control groups **before launch**.
+- Use random assignment where feasible; otherwise document matched comparison groups.
+- Measure **incremental** outcomes, not just post-campaign totals.
+- Track opt-outs, programme/content rights, promotional spend and other cost or experience guardrails.
+- Add billing, subscription and campaign data before claiming paid growth or return on investment.
+
+## 10. Project files and recommended GitHub structure
+
+```text
+brighttv-audience-analytics/
+├── README.md
+├── dashboards/
+│   └── Final Excel BrightTV Executive Dashboards  November 2026 2.xlsx
+├── project-management/
+│   └── BrightTV Project Roadmap  1.xlsx
+├── presentations/
+│   └── BrightTV CEO Growth Strategy Presentation thee.pptx
+├── sql/
+│   └── README.md                    # Add verified Databricks SQL scripts if available
+└── docs/
+    └── data-dictionary.md          # Add source schema and provenance if available
+```
+
+This is a **recommended structure**. The `sql/` and `docs/` files are future additions, not included deliverables. Use the original filenames above when uploading, or rename them consistently and update the paths in this README.
+
+## 11. Tools and skills demonstrated
+
+- **Microsoft Excel:** executive dashboards, pivot-based summaries, visualisation and filtered exploration.
+- **Business intelligence:** audience segmentation, KPI design, viewing trends, daypart and channel analysis.
+- **Analytics project management:** eight-week roadmap, milestones, dependencies, risk tracking and data-quality gates.
+- **Executive communication:** concise commercial insights, hypotheses, programme recommendations and decision framing.
+- **Databricks SQL / Delta Lake and Power BI:** proposed implementation components in the roadmap, **not claimed as fully executed** solely from the attached workbooks.
+
+## 12. Limitations and responsible use
+
+- The analysed extract is **historical (primarily January–March 2016)**, not a current market forecast.
+- **Viewer IDs do not establish paying-subscriber status.** Viewing growth is not proof of subscription growth.
+- Demographic and location attributes depend on the source profile data and may be incomplete or unrepresentative.
+- Observational comparisons cannot establish that content, geography or time of day *caused* engagement differences.
+- No campaign outcome, controlled pilot result, subscriber billing or acquisition cost is established by the attached dashboard alone.
+- Publish only data, screenshots and assets you are authorised to share. Remove personally identifiable viewer information and proprietary datasets where required.
+
+## 13. Next steps
+
+1. Finalise a reproducible data dictionary and source-to-dashboard reconciliation.
+2. Publish any **verified** SQL transformations and data-quality tests separately.
+3. Document the dashboard's filter behaviour and capture approved screenshots.
+4. Add CRM, subscription, content-cost and campaign-exposure data.
+5. Pilot the highest-priority programming or CVM interventions with controls.
+6. Report the observed incremental engagement and commercial outcomes, including null results.
+
+## Project takeaway
+
+> **Viewing analytics tells us where engagement is concentrated and where to investigate. Commercial growth requires testing whether targeted actions increase retained, paying subscribers at an acceptable cost.**
+
+---
 
